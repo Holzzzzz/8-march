@@ -1,0 +1,1071 @@
+/* =========================================
+   СУПЕР-КРАСИВЫЙ ВЕСЕННИЙ КАЛЕНДАРЬ
+   ========================================= */
+
+/* Импорт красивых шрифтов */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Montserrat:wght=300;400;500;600&display=swap');
+
+/* Сброс стилей */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Основной фон с мерцанием */
+body {
+    font-family: 'Playfair Display', 'Georgia', serif;
+    background: linear-gradient(145deg, #fff2e6 0%, #ffe6d5 30%, #ffdbcb 70%, #fdd0c0 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    color: #4a3b2f;
+    animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background: linear-gradient(145deg, #fff2e6 0%, #ffe6d5 30%, #ffdbcb 70%, #fdd0c0 100%); }
+    33% { background: linear-gradient(145deg, #ffe6e0 0%, #ffddd0 30%, #fdd4c5 70%, #facbbe 100%); }
+    66% { background: linear-gradient(145deg, #ffeae2 0%, #fee1d4 30%, #fcd8ca 70%, #facfc1 100%); }
+    100% { background: linear-gradient(145deg, #fff2e6 0%, #ffe6d5 30%, #ffdbcb 70%, #fdd0c0 100%); }
+}
+
+/* Дополнительный градиент поверх */
+.gradient-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 230, 220, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(255, 210, 200, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 10% 80%, rgba(255, 240, 230, 0.3) 0%, transparent 40%),
+                radial-gradient(circle at 90% 20%, rgba(255, 220, 210, 0.3) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+    animation: glowPulse 8s ease infinite;
+}
+
+@keyframes glowPulse {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+}
+
+/* =========================================
+   ЛЕПЕСТКИ (улучшенные)
+   ========================================= */
+
+.petal {
+    position: fixed;
+    background: linear-gradient(135deg, rgba(255, 200, 220, 0.6), rgba(255, 170, 200, 0.4));
+    border-radius: 150% 0 150% 0;
+    transform: rotate(45deg);
+    pointer-events: none;
+    z-index: 1;
+    animation: float 20s infinite ease-in-out;
+    box-shadow: 0 0 20px rgba(255, 200, 220, 0.3);
+}
+
+.petal-1 { width: 120px; height: 70px; top: 5%; left: 2%; animation-delay: 0s; }
+.petal-2 { width: 180px; height: 100px; bottom: 10%; right: 1%; animation-delay: 3s; background: linear-gradient(135deg, rgba(255, 180, 210, 0.5), rgba(255, 150, 190, 0.3)); }
+.petal-3 { width: 90px; height: 55px; top: 30%; right: 5%; animation-delay: 1s; }
+.petal-4 { width: 140px; height: 80px; bottom: 25%; left: 3%; animation-delay: 7s; }
+.petal-5 { width: 110px; height: 65px; top: 60%; left: 8%; animation-delay: 2s; }
+.petal-6 { width: 70px; height: 40px; top: 15%; right: 15%; animation-delay: 4s; background: rgba(255, 190, 220, 0.6); }
+.petal-7 { width: 160px; height: 95px; bottom: 40%; right: 20%; animation-delay: 9s; }
+.petal-8 { width: 130px; height: 75px; top: 45%; left: 15%; animation-delay: 5s; }
+.petal-9 { width: 100px; height: 60px; top: 75%; right: 30%; animation-delay: 11s; }
+.petal-10 { width: 150px; height: 85px; bottom: 5%; left: 20%; animation-delay: 6s; }
+.petal-11 { width: 80px; height: 45px; top: 85%; left: 40%; animation-delay: 8s; }
+.petal-12 { width: 200px; height: 110px; top: 20%; left: 25%; animation-delay: 10s; opacity: 0.3; }
+
+@keyframes float {
+    0%, 100% { transform: rotate(45deg) translateY(0) translateX(0); }
+    25% { transform: rotate(50deg) translateY(-25px) translateX(15px); }
+    50% { transform: rotate(40deg) translateY(-5px) translateX(30px); }
+    75% { transform: rotate(55deg) translateY(20px) translateX(10px); }
+}
+
+/* =========================================
+   ПАДАЮЩИЕ ЛЕПЕСТКИ
+   ========================================= */
+
+.falling-petal {
+    position: fixed;
+    top: -10%;
+    width: 25px;
+    height: 15px;
+    background: linear-gradient(135deg, rgba(255, 180, 200, 0.8), rgba(255, 140, 180, 0.6));
+    border-radius: 150% 0 150% 0;
+    transform: rotate(45deg);
+    pointer-events: none;
+    z-index: 2;
+    animation: fall linear infinite;
+    box-shadow: 0 0 15px rgba(255, 180, 200, 0.5);
+}
+
+.falling-petal:nth-child(13) { left: 5%; animation-duration: 14s; animation-delay: 0s; width: 20px; height: 12px; }
+.falling-petal:nth-child(14) { left: 15%; animation-duration: 19s; animation-delay: 3s; width: 25px; height: 15px; }
+.falling-petal:nth-child(15) { left: 25%; animation-duration: 16s; animation-delay: 1s; width: 18px; height: 11px; }
+.falling-petal:nth-child(16) { left: 35%; animation-duration: 22s; animation-delay: 5s; width: 22px; height: 13px; }
+.falling-petal:nth-child(17) { left: 45%; animation-duration: 18s; animation-delay: 2s; width: 20px; height: 12px; }
+.falling-petal:nth-child(18) { left: 55%; animation-duration: 15s; animation-delay: 7s; width: 24px; height: 14px; }
+.falling-petal:nth-child(19) { left: 65%; animation-duration: 20s; animation-delay: 4s; width: 19px; height: 11px; }
+.falling-petal:nth-child(20) { left: 75%; animation-duration: 17s; animation-delay: 9s; width: 21px; height: 12px; }
+.falling-petal:nth-child(21) { left: 85%; animation-duration: 21s; animation-delay: 6s; width: 23px; height: 14px; }
+.falling-petal:nth-child(22) { left: 95%; animation-duration: 18s; animation-delay: 2s; width: 20px; height: 12px; }
+
+@keyframes fall {
+    0% { top: -10%; transform: rotate(45deg) translateX(0); opacity: 0.9; }
+    25% { transform: rotate(70deg) translateX(25px); opacity: 0.8; }
+    50% { transform: rotate(20deg) translateX(-25px); opacity: 0.7; }
+    75% { transform: rotate(90deg) translateX(15px); opacity: 0.6; }
+    100% { top: 110%; transform: rotate(45deg) translateX(-15px); opacity: 0.3; }
+}
+
+/* =========================================
+   БЛЕСТЯЩИЕ ТОЧКИ
+   ========================================= */
+
+.sparkle {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 3;
+    animation: sparkle 3s infinite ease-in-out;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+}
+
+.sparkle-1 { top: 20%; left: 10%; animation-delay: 0s; }
+.sparkle-2 { top: 50%; left: 85%; animation-delay: 1s; width: 8px; height: 8px; }
+.sparkle-3 { top: 80%; left: 30%; animation-delay: 2s; }
+.sparkle-4 { top: 30%; left: 70%; animation-delay: 0.5s; width: 5px; height: 5px; }
+.sparkle-5 { top: 60%; left: 20%; animation-delay: 1.5s; width: 7px; height: 7px; }
+.sparkle-6 { top: 15%; left: 50%; animation-delay: 2.5s; }
+.sparkle-7 { top: 70%; left: 60%; animation-delay: 0.8s; width: 9px; height: 9px; }
+.sparkle-8 { top: 40%; left: 40%; animation-delay: 1.8s; }
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0; transform: scale(0); }
+    50% { opacity: 1; transform: scale(1.5); background: #fff9e6; }
+}
+
+/* =========================================
+   ПЛАВАЮЩИЕ ПУЗЫРЬКИ
+   ========================================= */
+
+.bubble {
+    position: fixed;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(2px);
+    pointer-events: none;
+    z-index: 1;
+    animation: bubbleFloat 15s infinite ease-in-out;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.bubble-1 { width: 150px; height: 150px; bottom: 10%; right: 5%; animation-delay: 0s; }
+.bubble-2 { width: 100px; height: 100px; top: 20%; left: 5%; animation-delay: 5s; }
+.bubble-3 { width: 200px; height: 200px; top: 50%; right: 15%; animation-delay: 2s; }
+.bubble-4 { width: 80px; height: 80px; bottom: 30%; left: 15%; animation-delay: 7s; }
+.bubble-5 { width: 120px; height: 120px; top: 70%; left: 25%; animation-delay: 3s; }
+
+@keyframes bubbleFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    25% { transform: translateY(-30px) scale(1.05); }
+    50% { transform: translateY(-50px) scale(1.1); }
+    75% { transform: translateY(-20px) scale(1.05); }
+}
+
+/* =========================================
+   КОНТЕЙНЕР
+   ========================================= */
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    position: relative;
+    z-index: 20;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================================
+   НАВИГАЦИЯ (красивая)
+   ========================================= */
+
+.navigation {
+    margin-bottom: 50px;
+}
+
+.nav-list {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 40px;
+    flex-wrap: wrap;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    padding: 15px 30px;
+    border-radius: 60px;
+    border: 1px solid rgba(212, 165, 154, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #7a5a4a;
+    font-size: 16px;
+    letter-spacing: 1px;
+    padding: 8px 15px;
+    border-radius: 30px;
+    transition: all 0.3s;
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    font-weight: 500;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-link::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #d4a59a, #b07d6f, #d4a59a, transparent);
+    transition: width 0.3s;
+}
+
+.nav-link:hover::before,
+.nav-link.active::before {
+    width: 80%;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: #b07d6f;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* =========================================
+   ОСНОВНОЙ КОНТЕНТ
+   ========================================= */
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+}
+
+.decoration-line {
+    width: 200px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #ffb6c1, #ff9eb5, #ffb6c1, transparent);
+    margin-bottom: 30px;
+    border-radius: 3px;
+}
+
+.main-title {
+    margin-bottom: 15px;
+}
+
+.title-small {
+    display: block;
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: 12px;
+    color: #c98a7a;
+    margin-bottom: 5px;
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    text-shadow: 0 2px 5px rgba(255, 200, 200, 0.5);
+}
+
+.title-large {
+    display: block;
+    font-size: 120px;
+    font-weight: 700;
+    color: #8b5e4f;
+    text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.1), 0 0 20px rgba(255, 200, 200, 0.5);
+    line-height: 0.9;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 5px;
+}
+
+.title-year {
+    display: block;
+    font-size: 36px;
+    font-weight: 300;
+    color: #b38b7c;
+    margin-top: 10px;
+    letter-spacing: 8px;
+}
+
+@media (max-width: 768px) {
+    .title-large { font-size: 80px; }
+    .title-small { font-size: 18px; letter-spacing: 8px; }
+    .title-year { font-size: 24px; }
+}
+
+.subtitle {
+    font-size: 20px;
+    color: #a57564;
+    margin-bottom: 40px;
+    font-style: italic;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 5px rgba(255, 255, 255, 0.8);
+}
+
+/* =========================================
+   РАМКА ДЛЯ КАЛЕНДАРЯ
+   ========================================= */
+
+.floral-frame {
+    position: relative;
+    margin: 20px auto 40px;
+    max-width: 900px;
+    width: 100%;
+    padding: 20px;
+}
+
+.floral-corner {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-style: solid;
+    border-color: #d4a59a;
+    opacity: 0.6;
+}
+
+.floral-corner-tl {
+    top: 0;
+    left: 0;
+    border-top-width: 3px;
+    border-left-width: 3px;
+    border-right: none;
+    border-bottom: none;
+    border-top-left-radius: 20px;
+}
+
+.floral-corner-tr {
+    top: 0;
+    right: 0;
+    border-top-width: 3px;
+    border-right-width: 3px;
+    border-left: none;
+    border-bottom: none;
+    border-top-right-radius: 20px;
+}
+
+.floral-corner-bl {
+    bottom: 0;
+    left: 0;
+    border-bottom-width: 3px;
+    border-left-width: 3px;
+    border-top: none;
+    border-right: none;
+    border-bottom-left-radius: 20px;
+}
+
+.floral-corner-br {
+    bottom: 0;
+    right: 0;
+    border-bottom-width: 3px;
+    border-right-width: 3px;
+    border-top: none;
+    border-left: none;
+    border-bottom-right-radius: 20px;
+}
+
+/* =========================================
+   КАЛЕНДАРЬ (красивый)
+   ========================================= */
+
+.calendar-container {
+    background: rgba(255, 245, 240, 0.7);
+    backdrop-filter: blur(12px);
+    border-radius: 30px;
+    padding: 30px;
+    border: 1px solid rgba(212, 165, 154, 0.4);
+    box-shadow: 0 20px 40px rgba(180, 130, 110, 0.2), inset 0 0 30px rgba(255, 255, 255, 0.5);
+}
+
+.weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.weekday {
+    text-align: center;
+    font-weight: 500;
+    color: #a57564;
+    font-size: 18px;
+    padding: 12px;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 1px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.weekday.weekend {
+    background: rgba(229, 152, 155, 0.15);
+    color: #c45d5d;
+}
+
+.weekday-icon {
+    margin-right: 5px;
+    font-size: 20px;
+}
+
+.days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 18px;
+    padding: 8px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 2px solid transparent;
+    font-size: 20px;
+    color: #5a3e32;
+    position: relative;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.03);
+    font-weight: 500;
+}
+
+.calendar-day:hover {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: #ffb6c1;
+    transform: scale(1.08) translateY(-5px);
+    box-shadow: 0 15px 25px rgba(212, 165, 154, 0.3);
+}
+
+.calendar-day.empty {
+    background: transparent;
+    cursor: default;
+    box-shadow: none;
+}
+
+.calendar-day.empty:hover {
+    background: transparent;
+    border-color: transparent;
+    transform: none;
+    box-shadow: none;
+}
+
+.calendar-day.special {
+    background: linear-gradient(145deg, rgba(255, 230, 220, 0.8), rgba(255, 200, 200, 0.6));
+    border: 2px solid #ff9eb5;
+    font-weight: bold;
+    box-shadow: 0 0 20px rgba(255, 150, 170, 0.4);
+}
+
+.calendar-day.special::after {
+    content: '🌸';
+    font-size: 14px;
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1));
+}
+
+.calendar-day.today {
+    background: linear-gradient(145deg, #ffdbcb, #ffc9b8);
+    border: 3px solid #e5989b;
+    font-weight: bold;
+    box-shadow: 0 0 25px rgba(229, 152, 155, 0.5);
+}
+
+.calendar-day.today::before {
+    content: '✨';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    font-size: 16px;
+    animation: rotate 3s infinite linear;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.day-number {
+    font-size: 24px;
+    font-weight: 600;
+    color: #6b4f42;
+}
+
+.day-emoji {
+    font-size: 20px;
+    margin-top: 2px;
+}
+
+.day-label {
+    font-size: 10px;
+    background: rgba(212, 165, 154, 0.3);
+    padding: 2px 6px;
+    border-radius: 20px;
+    margin-top: 3px;
+    color: #8b5e4f;
+    font-weight: 400;
+}
+
+/* =========================================
+   КНОПКА СЮРПРИЗА
+   ========================================= */
+
+.surprise-button {
+    background: linear-gradient(45deg, #ffb6c1, #ff9eb5, #ffb6c1);
+    border: none;
+    padding: 18px 40px;
+    border-radius: 60px;
+    font-size: 20px;
+    font-weight: 500;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin: 30px 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 10px 25px rgba(255, 150, 170, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    font-family: 'Montserrat', sans-serif;
+    position: relative;
+    overflow: hidden;
+}
+
+.surprise-button::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+    animation: rotate 10s linear infinite;
+}
+
+.surprise-button:hover {
+    transform: scale(1.05) translateY(-3px);
+    box-shadow: 0 20px 35px rgba(255, 150, 170, 0.5);
+}
+
+.surprise-icon {
+    font-size: 28px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* =========================================
+   ЗАМЕТКИ (красивые карточки)
+   ========================================= */
+
+.notes-section {
+    width: 100%;
+    margin: 60px 0 40px;
+}
+
+.section-title {
+    font-size: 42px;
+    font-weight: 400;
+    color: #8b5e4f;
+    margin-bottom: 50px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    text-shadow: 0 5px 15px rgba(255, 200, 200, 0.3);
+}
+
+.title-decoration-left, .title-decoration-right {
+    font-size: 40px;
+    animation: sway 3s infinite ease-in-out;
+    display: inline-block;
+}
+
+.title-decoration-left { animation-delay: 0s; }
+.title-decoration-right { animation-delay: 1s; }
+
+@keyframes sway {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+.notes-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.note-card {
+    flex: 0 0 300px;
+    background: transparent;
+    border-radius: 25px;
+    padding: 3px;
+    transition: all 0.4s;
+    position: relative;
+}
+
+.note-card-inner {
+    background: rgba(255, 245, 240, 0.7);
+    backdrop-filter: blur(12px);
+    border-radius: 25px;
+    padding: 30px 25px;
+    border: 1px solid rgba(212, 165, 154, 0.4);
+    box-shadow: 0 15px 30px rgba(180, 130, 110, 0.1);
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+}
+
+.note-card-inner::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 200, 200, 0.3), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.note-card:hover .note-card-inner::before {
+    opacity: 1;
+}
+
+.note-card:hover {
+    transform: translateY(-15px) scale(1.02);
+}
+
+.note-card:hover .note-card-inner {
+    background: rgba(255, 245, 240, 0.9);
+    box-shadow: 0 25px 45px rgba(180, 130, 110, 0.25);
+}
+
+.note-card.special .note-card-inner {
+    background: linear-gradient(145deg, rgba(255, 235, 225, 0.9), rgba(255, 215, 205, 0.9));
+    border: 2px solid #ff9eb5;
+    box-shadow: 0 0 30px rgba(255, 150, 170, 0.4);
+}
+
+.note-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 220, 210, 0.4), transparent 70%);
+    animation: glowPulse 3s infinite;
+}
+
+.note-date {
+    font-size: 22px;
+    font-weight: 600;
+    color: #b07d6f;
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+    border-bottom: 2px dashed #d4a59a;
+    position: relative;
+    z-index: 2;
+}
+
+.note-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #5a3e32;
+    margin-bottom: 25px;
+    font-style: italic;
+    min-height: 100px;
+    position: relative;
+    z-index: 2;
+}
+
+.note-flower {
+    position: absolute;
+    bottom: 15px;
+    right: 20px;
+    font-size: 45px;
+    opacity: 0.3;
+    transition: all 0.4s;
+    z-index: 1;
+    transform: rotate(0deg);
+}
+
+.note-card:hover .note-flower {
+    opacity: 0.8;
+    transform: rotate(10deg) scale(1.1);
+}
+
+.note-stars {
+    position: absolute;
+    bottom: 10px;
+    left: 20px;
+    font-size: 12px;
+    color: #ffd700;
+    letter-spacing: 3px;
+    opacity: 0.5;
+    transition: opacity 0.3s;
+}
+
+.note-card:hover .note-stars {
+    opacity: 1;
+}
+
+/* =========================================
+   ЦИТАТА ДНЯ
+   ========================================= */
+
+.quote-of-day {
+    margin: 60px 0 40px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.quote-wrapper {
+    background: rgba(255, 245, 240, 0.8);
+    backdrop-filter: blur(12px);
+    border-radius: 80px;
+    padding: 40px 60px;
+    max-width: 800px;
+    width: 100%;
+    position: relative;
+    border: 1px solid rgba(212, 165, 154, 0.4);
+    box-shadow: 0 20px 40px rgba(180, 130, 110, 0.15);
+}
+
+.quote-mark {
+    position: absolute;
+    font-size: 120px;
+    color: rgba(212, 165, 154, 0.2);
+    font-family: serif;
+    line-height: 1;
+}
+
+.quote-mark.left {
+    top: -20px;
+    left: 20px;
+}
+
+.quote-mark.right {
+    bottom: -60px;
+    right: 20px;
+}
+
+.quote-text {
+    font-size: 28px;
+    line-height: 1.5;
+    color: #5a3e32;
+    font-style: italic;
+    margin: 0;
+    font-weight: 400;
+    text-align: center;
+}
+
+.new-quote-btn {
+    margin-top: 25px;
+    background: transparent;
+    border: 2px solid #d4a59a;
+    padding: 12px 30px;
+    border-radius: 40px;
+    font-size: 18px;
+    color: #8b5e4f;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+.new-quote-btn:hover {
+    background: #d4a59a;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(212, 165, 154, 0.3);
+}
+
+/* =========================================
+   ЦВЕТОЧНАЯ ГИРЛЯНДА
+   ========================================= */
+
+.flower-garland {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 50px 0 30px;
+    flex-wrap: wrap;
+}
+
+.flower-garland span {
+    font-size: 32px;
+    animation: garlandWave 3s infinite ease-in-out;
+    display: inline-block;
+    filter: drop-shadow(0 5px 10px rgba(255, 150, 170, 0.3));
+}
+
+.flower-garland span:nth-child(1) { animation-delay: 0s; }
+.flower-garland span:nth-child(2) { animation-delay: 0.2s; }
+.flower-garland span:nth-child(3) { animation-delay: 0.4s; }
+.flower-garland span:nth-child(4) { animation-delay: 0.6s; }
+.flower-garland span:nth-child(5) { animation-delay: 0.8s; }
+.flower-garland span:nth-child(6) { animation-delay: 1s; }
+.flower-garland span:nth-child(7) { animation-delay: 1.2s; }
+.flower-garland span:nth-child(8) { animation-delay: 1.4s; }
+.flower-garland span:nth-child(9) { animation-delay: 1.6s; }
+.flower-garland span:nth-child(10) { animation-delay: 1.8s; }
+
+@keyframes garlandWave {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-10px) rotate(5deg); }
+    50% { transform: translateY(-5px) rotate(-5deg); }
+    75% { transform: translateY(-8px) rotate(3deg); }
+}
+
+/* =========================================
+   МУЗЫКАЛЬНЫЙ ПЛЕЕР (улучшенный)
+   ========================================= */
+
+.music-player-enhanced {
+    margin-top: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    background: rgba(255, 245, 240, 0.5);
+    backdrop-filter: blur(15px);
+    padding: 25px 40px;
+    border-radius: 80px;
+    border: 1px solid rgba(212, 165, 154, 0.4);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.music-button-enhanced {
+    background: linear-gradient(45deg, #d4a59a, #c48a7a);
+    border: none;
+    padding: 18px 45px;
+    border-radius: 60px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+    color: white;
+    font-size: 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    letter-spacing: 1px;
+    box-shadow: 0 15px 30px rgba(180, 130, 110, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    width: fit-content;
+}
+
+.music-button-enhanced:hover {
+    transform: scale(1.05) translateY(-3px);
+    box-shadow: 0 20px 40px rgba(180, 130, 110, 0.5);
+}
+
+.music-button-enhanced.playing {
+    background: linear-gradient(45deg, #c48a7a, #b07464);
+}
+
+.music-visualizer {
+    display: flex;
+    gap: 8px;
+    height: 40px;
+    align-items: center;
+}
+
+.bar {
+    width: 8px;
+    height: 8px;
+    background: linear-gradient(to top, #d4a59a, #ffb6c1);
+    border-radius: 4px;
+    transition: height 0.2s;
+}
+
+.music-button-enhanced.playing ~ .music-visualizer .bar {
+    animation: visualizer 0.5s infinite alternate;
+}
+
+.bar-1 { animation-delay: 0s; }
+.bar-2 { animation-delay: 0.1s; }
+.bar-3 { animation-delay: 0.2s; }
+.bar-4 { animation-delay: 0.3s; }
+.bar-5 { animation-delay: 0.4s; }
+.bar-6 { animation-delay: 0.5s; }
+.bar-7 { animation-delay: 0.6s; }
+.bar-8 { animation-delay: 0.7s; }
+
+@keyframes visualizer {
+    0% { height: 8px; }
+    100% { height: 35px; }
+}
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+.volume-icon {
+    font-size: 22px;
+    color: #8b6f60;
+}
+
+.volume-slider {
+    width: 150px;
+    height: 5px;
+    -webkit-appearance: none;
+    background: linear-gradient(90deg, #d4a59a, #ffb6c1);
+    border-radius: 5px;
+    outline: none;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    background: white;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    border: 2px solid #d4a59a;
+}
+
+/* =========================================
+   ДЕКОРАТИВНЫЕ ЦВЕТЫ
+   ========================================= */
+
+.flower {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(30px);
+}
+
+.flower-1 {
+    bottom: 5%;
+    left: 2%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255, 200, 220, 0.3), rgba(255, 150, 180, 0.1));
+    animation: flowerFloat 20s infinite;
+}
+
+.flower-2 {
+    top: 10%;
+    right: 2%;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(255, 220, 200, 0.3), rgba(255, 180, 160, 0.1));
+    animation: flowerFloat 25s infinite reverse;
+}
+
+.flower-3 {
+    top: 40%;
+    left: 5%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255, 190, 210, 0.2), rgba(255, 140, 170, 0.1));
+    animation: flowerFloat 18s infinite;
+}
+
+.flower-4 {
+    bottom: 20%;
+    right: 10%;
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(circle, rgba(255, 210, 190, 0.2), rgba(255, 160, 140, 0.1));
+    animation: flowerFloat 22s infinite reverse;
+}
+
+.flower-5 {
+    top: 60%;
+    right: 20%;
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle, rgba(255, 180, 200, 0.2), rgba(255, 130, 160, 0.1));
+    animation: flowerFloat 15s infinite;
+}
+
+@keyframes flowerFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(20px, -30px) scale(1.1); }
+    50% { transform: translate(-20px, -10px) scale(1.05); }
+    75% { transform: translate(10px, 20px) scale(0.95); }
+}
+
+/* =========================================
+   АДАПТАЦИЯ
+   ========================================= */
+
+@media (max-width: 768px) {
+    .nav-list { gap: 15px; padding: 10px 15px; }
+    .nav-link { font-size: 13px; padding: 5px 10px; }
+    
+    .calendar-container { padding: 15px; }
+    .weekday { font-size: 14px; padding: 8px; }
+    .weekday-icon { font-size: 16px; }
+    
+    .calendar-day { font-size: 16px; }
+    .day-number { font-size: 18px; }
+    
+    .section-title { font-size: 30px; gap: 10px; }
+    .title-decoration-left, .title-decoration-right { font-size: 24px; }
+    
+    .note-card { flex: 0 0 250px; }
+    
+    .quote-wrapper { padding: 30px 20px; }
+    .quote-text { font-size: 20px; }
+    
+    .surprise-button { font-size: 16px; padding: 12px 25px; }
+}
+
+@media (max-width: 480px) {
+    .calendar-container { padding: 10px; }
+    .weekday { font-size: 12px; padding: 5px; }
+    .days-grid { gap: 5px; }
+    
+    .note-card { flex: 0 0 100%; }
+}

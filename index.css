@@ -1,0 +1,915 @@
+/* =========================================
+   СУПЕР-КРАСИВЫЙ СТИЛЬ ДЛЯ ГЛАВНОЙ СТРАНИЦЫ
+   ========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Playfair Display', 'Georgia', serif;
+    background: linear-gradient(145deg, #fff2e9 0%, #ffe5d9 30%, #ffd9cb 70%, #fecfbf 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    color: #4a2f2a;
+    animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background: linear-gradient(145deg, #fff2e9 0%, #ffe5d9 30%, #ffd9cb 70%, #fecfbf 100%); }
+    33% { background: linear-gradient(145deg, #ffefe6 0%, #fee2d5 30%, #fdd7c8 70%, #fcccbd 100%); }
+    66% { background: linear-gradient(145deg, #ffece3 0%, #fddfd1 30%, #fcd4c5 70%, #fbc9ba 100%); }
+    100% { background: linear-gradient(145deg, #fff2e9 0%, #ffe5d9 30%, #ffd9cb 70%, #fecfbf 100%); }
+}
+
+/* Фоновый градиент */
+.gradient-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 20% 30%, rgba(255, 220, 210, 0.5) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(255, 200, 200, 0.4) 0%, transparent 40%),
+                radial-gradient(circle at 40% 80%, rgba(255, 210, 190, 0.3) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+    animation: glowPulse 8s ease infinite;
+}
+
+@keyframes glowPulse {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+/* =========================================
+   БЛЕСТЯЩИЕ ИСКОРКИ
+   ========================================= */
+
+.sparkle {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 2;
+    animation: sparkleAnimation 4s infinite ease-in-out;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.9);
+}
+
+.sparkle-1 { top: 15%; left: 10%; animation-delay: 0s; }
+.sparkle-2 { top: 25%; left: 90%; animation-delay: 1s; width: 12px; height: 12px; }
+.sparkle-3 { top: 45%; left: 20%; animation-delay: 2s; }
+.sparkle-4 { top: 65%; left: 80%; animation-delay: 0.5s; width: 6px; height: 6px; }
+.sparkle-5 { top: 75%; left: 30%; animation-delay: 1.5s; width: 10px; height: 10px; }
+.sparkle-6 { top: 35%; left: 60%; animation-delay: 2.5s; }
+.sparkle-7 { top: 85%; left: 70%; animation-delay: 0.8s; width: 7px; height: 7px; }
+.sparkle-8 { top: 55%; left: 40%; animation-delay: 1.8s; }
+.sparkle-9 { top: 10%; left: 50%; animation-delay: 2.2s; width: 9px; height: 9px; }
+.sparkle-10 { top: 95%; left: 15%; animation-delay: 0.3s; }
+
+@keyframes sparkleAnimation {
+    0%, 100% { opacity: 0; transform: scale(0); }
+    25% { opacity: 1; transform: scale(1.5); background: #fff9e6; }
+    50% { opacity: 0.8; transform: scale(1); background: #ffe6f0; }
+    75% { opacity: 1; transform: scale(1.3); background: #fff0e6; }
+}
+
+/* =========================================
+   ЛЕПЕСТКИ
+   ========================================= */
+
+.petal {
+    position: fixed;
+    background: linear-gradient(135deg, rgba(255, 200, 220, 0.7), rgba(255, 160, 190, 0.5));
+    border-radius: 150% 0 150% 0;
+    transform: rotate(45deg);
+    pointer-events: none;
+    z-index: 1;
+    animation: float 20s infinite ease-in-out;
+    box-shadow: 0 0 30px rgba(255, 180, 200, 0.4);
+}
+
+.petal-1 { width: 120px; height: 70px; top: 5%; left: 2%; animation-delay: 0s; }
+.petal-2 { width: 180px; height: 100px; bottom: 10%; right: 1%; animation-delay: 3s; background: linear-gradient(135deg, rgba(255, 180, 210, 0.6), rgba(255, 140, 180, 0.4)); }
+.petal-3 { width: 90px; height: 55px; top: 30%; right: 5%; animation-delay: 1s; }
+.petal-4 { width: 140px; height: 80px; bottom: 25%; left: 3%; animation-delay: 7s; }
+.petal-5 { width: 110px; height: 65px; top: 60%; left: 8%; animation-delay: 2s; }
+.petal-6 { width: 70px; height: 40px; top: 15%; right: 15%; animation-delay: 4s; background: rgba(255, 190, 220, 0.7); }
+.petal-7 { width: 160px; height: 95px; bottom: 40%; right: 20%; animation-delay: 9s; }
+.petal-8 { width: 130px; height: 75px; top: 45%; left: 15%; animation-delay: 5s; }
+.petal-9 { width: 100px; height: 60px; top: 75%; right: 30%; animation-delay: 11s; }
+.petal-10 { width: 150px; height: 85px; bottom: 5%; left: 20%; animation-delay: 6s; }
+.petal-11 { width: 80px; height: 45px; top: 85%; left: 40%; animation-delay: 8s; }
+.petal-12 { width: 200px; height: 110px; top: 20%; left: 25%; animation-delay: 10s; opacity: 0.4; }
+
+@keyframes float {
+    0%, 100% { transform: rotate(45deg) translateY(0) translateX(0); }
+    25% { transform: rotate(50deg) translateY(-25px) translateX(15px); }
+    50% { transform: rotate(40deg) translateY(-5px) translateX(30px); }
+    75% { transform: rotate(55deg) translateY(20px) translateX(10px); }
+}
+
+/* =========================================
+   ПАДАЮЩИЕ ЛЕПЕСТКИ
+   ========================================= */
+
+.falling-petal {
+    position: fixed;
+    top: -10%;
+    width: 25px;
+    height: 15px;
+    background: linear-gradient(135deg, rgba(255, 180, 200, 0.9), rgba(255, 140, 170, 0.7));
+    border-radius: 150% 0 150% 0;
+    transform: rotate(45deg);
+    pointer-events: none;
+    z-index: 3;
+    animation: fall linear infinite;
+    box-shadow: 0 0 20px rgba(255, 180, 200, 0.6);
+}
+
+.falling-petal:nth-child(23) { left: 5%; animation-duration: 14s; animation-delay: 0s; }
+.falling-petal:nth-child(24) { left: 12%; animation-duration: 19s; animation-delay: 2s; width: 22px; height: 13px; }
+.falling-petal:nth-child(25) { left: 19%; animation-duration: 16s; animation-delay: 1s; }
+.falling-petal:nth-child(26) { left: 26%; animation-duration: 22s; animation-delay: 5s; width: 28px; height: 16px; }
+.falling-petal:nth-child(27) { left: 33%; animation-duration: 18s; animation-delay: 3s; }
+.falling-petal:nth-child(28) { left: 40%; animation-duration: 15s; animation-delay: 7s; width: 20px; height: 12px; }
+.falling-petal:nth-child(29) { left: 47%; animation-duration: 20s; animation-delay: 4s; }
+.falling-petal:nth-child(30) { left: 54%; animation-duration: 17s; animation-delay: 9s; width: 26px; height: 15px; }
+.falling-petal:nth-child(31) { left: 61%; animation-duration: 21s; animation-delay: 6s; }
+.falling-petal:nth-child(32) { left: 68%; animation-duration: 18s; animation-delay: 2s; }
+.falling-petal:nth-child(33) { left: 75%; animation-duration: 16s; animation-delay: 8s; width: 24px; height: 14px; }
+.falling-petal:nth-child(34) { left: 82%; animation-duration: 23s; animation-delay: 1s; }
+
+@keyframes fall {
+    0% { top: -10%; transform: rotate(45deg) translateX(0); opacity: 0.9; }
+    25% { transform: rotate(70deg) translateX(30px); opacity: 0.8; }
+    50% { transform: rotate(20deg) translateX(-30px); opacity: 0.7; }
+    75% { transform: rotate(90deg) translateX(20px); opacity: 0.6; }
+    100% { top: 110%; transform: rotate(45deg) translateX(-20px); opacity: 0.3; }
+}
+
+/* =========================================
+   ПЛАВАЮЩИЕ ПУЗЫРЬКИ
+   ========================================= */
+
+.bubble {
+    position: fixed;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(3px);
+    pointer-events: none;
+    z-index: 1;
+    animation: bubbleFloat 18s infinite ease-in-out;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.bubble-1 { width: 180px; height: 180px; bottom: 10%; right: 5%; animation-delay: 0s; }
+.bubble-2 { width: 120px; height: 120px; top: 20%; left: 5%; animation-delay: 5s; }
+.bubble-3 { width: 220px; height: 220px; top: 50%; right: 15%; animation-delay: 2s; }
+.bubble-4 { width: 90px; height: 90px; bottom: 30%; left: 15%; animation-delay: 7s; }
+.bubble-5 { width: 150px; height: 150px; top: 70%; left: 25%; animation-delay: 3s; }
+.bubble-6 { width: 200px; height: 200px; bottom: 40%; left: 40%; animation-delay: 9s; }
+
+@keyframes bubbleFloat {
+    0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+    25% { transform: translateY(-40px) scale(1.1); opacity: 0.4; }
+    50% { transform: translateY(-70px) scale(1.2); opacity: 0.5; }
+    75% { transform: translateY(-30px) scale(1.1); opacity: 0.4; }
+}
+
+/* =========================================
+   КОНТЕЙНЕР
+   ========================================= */
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    position: relative;
+    z-index: 20;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================================
+   НАВИГАЦИЯ
+   ========================================= */
+
+.navigation {
+    margin-bottom: 40px;
+}
+
+.nav-list {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 40px;
+    flex-wrap: wrap;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(15px);
+    padding: 15px 35px;
+    border-radius: 60px;
+    border: 1px solid rgba(212, 165, 154, 0.4);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #7a5a4a;
+    font-size: 16px;
+    letter-spacing: 1px;
+    padding: 8px 20px;
+    border-radius: 30px;
+    transition: all 0.3s;
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    font-weight: 500;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-link::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ffb6c1, #ff9eb5, #ffb6c1, transparent);
+    transition: width 0.3s;
+}
+
+.nav-link:hover::before,
+.nav-link.active::before {
+    width: 80%;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: #b07d6f;
+    background: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 5px 15px rgba(212, 165, 154, 0.3);
+}
+
+/* =========================================
+   ОСНОВНОЙ КОНТЕНТ
+   ========================================= */
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.floral-top {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    font-size: 32px;
+    animation: floralWave 3s infinite ease-in-out;
+}
+
+.floral-top span {
+    animation: floralBounce 2s infinite alternate;
+    filter: drop-shadow(0 5px 10px rgba(255, 150, 170, 0.4));
+}
+
+.floral-top span:nth-child(1) { animation-delay: 0s; }
+.floral-top span:nth-child(2) { animation-delay: 0.2s; }
+.floral-top span:nth-child(3) { animation-delay: 0.4s; }
+.floral-top span:nth-child(4) { animation-delay: 0.6s; }
+.floral-top span:nth-child(5) { animation-delay: 0.8s; }
+
+@keyframes floralBounce {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-10px) rotate(5deg); }
+}
+
+.decoration-line {
+    width: 200px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #ffb6c1, #ff9eb5, #ffb6c1, transparent);
+    margin-bottom: 30px;
+    border-radius: 3px;
+}
+
+.main-title {
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.title-small {
+    display: block;
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: 12px;
+    color: #c98a7a;
+    margin-bottom: 5px;
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    text-shadow: 0 2px 10px rgba(255, 200, 200, 0.6);
+}
+
+.title-large {
+    display: block;
+    font-size: 130px;
+    font-weight: 700;
+    color: #8b5e4f;
+    text-shadow: 3px 3px 15px rgba(0, 0, 0, 0.1), 0 0 30px rgba(255, 200, 200, 0.5);
+    line-height: 0.9;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 5px;
+    margin-bottom: 10px;
+}
+
+.title-spring {
+    display: block;
+    font-size: 32px;
+    font-weight: 300;
+    color: #b38b7c;
+    margin-top: 10px;
+    letter-spacing: 6px;
+    font-style: italic;
+}
+
+@media (max-width: 768px) {
+    .title-large { font-size: 90px; }
+    .title-small { font-size: 20px; letter-spacing: 8px; }
+    .title-spring { font-size: 24px; }
+}
+
+.subtitle {
+    font-size: 22px;
+    color: #a57564;
+    margin-bottom: 50px;
+    font-style: italic;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 10px rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    padding: 12px 30px;
+    border-radius: 50px;
+    display: inline-block;
+}
+
+/* =========================================
+   РАМКА ДЛЯ ЭПИГРАФА
+   ========================================= */
+
+.frame-container {
+    position: relative;
+    max-width: 800px;
+    margin: 20px auto 30px;
+    width: 100%;
+    padding: 25px;
+}
+
+.frame-corner {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    border-style: solid;
+    border-color: #d4a59a;
+    opacity: 0.7;
+    border-width: 3px;
+}
+
+.frame-corner-tl {
+    top: 0;
+    left: 0;
+    border-top-width: 3px;
+    border-left-width: 3px;
+    border-right: none;
+    border-bottom: none;
+    border-top-left-radius: 20px;
+}
+
+.frame-corner-tr {
+    top: 0;
+    right: 0;
+    border-top-width: 3px;
+    border-right-width: 3px;
+    border-left: none;
+    border-bottom: none;
+    border-top-right-radius: 20px;
+}
+
+.frame-corner-bl {
+    bottom: 0;
+    left: 0;
+    border-bottom-width: 3px;
+    border-left-width: 3px;
+    border-top: none;
+    border-right: none;
+    border-bottom-left-radius: 20px;
+}
+
+.frame-corner-br {
+    bottom: 0;
+    right: 0;
+    border-bottom-width: 3px;
+    border-right-width: 3px;
+    border-top: none;
+    border-left: none;
+    border-bottom-right-radius: 20px;
+}
+
+.epigraph {
+    background: rgba(255, 245, 240, 0.7);
+    backdrop-filter: blur(15px);
+    border-radius: 50px;
+    padding: 40px 50px;
+    position: relative;
+    border: 1px solid rgba(212, 165, 154, 0.4);
+    box-shadow: 0 20px 40px rgba(180, 130, 110, 0.2);
+}
+
+.quote-mark {
+    position: absolute;
+    font-size: 100px;
+    color: rgba(212, 165, 154, 0.2);
+    font-family: serif;
+    line-height: 1;
+    z-index: 1;
+}
+
+.quote-mark.left {
+    top: -20px;
+    left: 20px;
+}
+
+.quote-mark.right {
+    bottom: -40px;
+    right: 20px;
+}
+
+.epigraph-text {
+    font-size: 28px;
+    color: #7a5a4a;
+    font-style: italic;
+    position: relative;
+    z-index: 5;
+    line-height: 1.5;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =========================================
+   РАЗДЕЛИТЕЛИ
+   ========================================= */
+
+.branches {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    margin: 30px 0;
+    width: 100%;
+}
+
+.branch {
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #d4a59a, #b07d6f, #d4a59a, transparent);
+    position: relative;
+}
+
+.branch-center {
+    font-size: 32px;
+    color: #d4a59a;
+    animation: rotate 6s infinite linear;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* =========================================
+   КНОПКИ
+   ========================================= */
+
+.buttons-container {
+    display: flex;
+    gap: 40px;
+    margin: 40px 0 50px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn {
+    text-decoration: none;
+    padding: 18px 45px;
+    font-size: 18px;
+    letter-spacing: 1px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 2px solid transparent;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    border-radius: 60px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #b07d6f, #c48a7a);
+    color: white;
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn-primary:hover {
+    transform: scale(1.05) translateY(-5px);
+    box-shadow: 0 20px 35px rgba(180, 130, 110, 0.4);
+    background: linear-gradient(45deg, #c48a7a, #b07d6f);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(5px);
+    color: #b07d6f;
+    border-color: #d4a59a;
+}
+
+.btn-secondary:hover {
+    background: #d4a59a;
+    color: white;
+    transform: scale(1.05) translateY(-5px);
+    box-shadow: 0 20px 35px rgba(212, 165, 154, 0.4);
+}
+
+.btn-icon {
+    font-size: 24px;
+    animation: btnIconBounce 2s infinite alternate;
+}
+
+@keyframes btnIconBounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-5px); }
+}
+
+/* =========================================
+   КАРТОЧКА С ПРИВЕТСТВИЕМ
+   ========================================= */
+
+.greeting-card {
+    max-width: 700px;
+    margin: 30px auto 40px;
+    position: relative;
+}
+
+.greeting-card-inner {
+    background: rgba(255, 245, 240, 0.8);
+    backdrop-filter: blur(15px);
+    border-radius: 30px;
+    padding: 40px 50px;
+    border: 1px solid rgba(212, 165, 154, 0.5);
+    box-shadow: 0 20px 40px rgba(180, 130, 110, 0.2);
+    position: relative;
+    overflow: hidden;
+    z-index: 5;
+}
+
+.heart {
+    position: absolute;
+    font-size: 30px;
+    animation: heartFloat 4s infinite ease-in-out;
+    opacity: 0.3;
+    z-index: 1;
+}
+
+.heart-1 { top: 20px; left: 20px; animation-delay: 0s; }
+.heart-2 { bottom: 20px; right: 20px; animation-delay: 1s; font-size: 40px; }
+.heart-3 { top: 50%; left: 50%; transform: translate(-50%, -50%); animation-delay: 2s; font-size: 50px; opacity: 0.1; }
+
+@keyframes heartFloat {
+    0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+    50% { transform: translateY(-20px) scale(1.3); opacity: 0.6; }
+}
+
+.greeting-text {
+    font-size: 20px;
+    line-height: 1.9;
+    color: #5a3e32;
+    margin-bottom: 20px;
+    font-style: italic;
+    position: relative;
+    z-index: 5;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.greeting-author {
+    font-size: 16px;
+    color: #8b6f60;
+    font-style: italic;
+    text-align: right;
+    border-top: 1px dashed #d4a59a;
+    padding-top: 15px;
+    position: relative;
+    z-index: 5;
+}
+
+/* =========================================
+   ЦВЕТОЧНАЯ ГИРЛЯНДА
+   ========================================= */
+
+.flower-garland {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0 20px;
+    flex-wrap: wrap;
+}
+
+.flower-garland span {
+    font-size: 36px;
+    animation: garlandWave 3s infinite ease-in-out;
+    display: inline-block;
+    filter: drop-shadow(0 8px 15px rgba(255, 150, 170, 0.4));
+}
+
+.flower-garland span:nth-child(1) { animation-delay: 0s; }
+.flower-garland span:nth-child(2) { animation-delay: 0.1s; }
+.flower-garland span:nth-child(3) { animation-delay: 0.2s; }
+.flower-garland span:nth-child(4) { animation-delay: 0.3s; }
+.flower-garland span:nth-child(5) { animation-delay: 0.4s; }
+.flower-garland span:nth-child(6) { animation-delay: 0.5s; }
+.flower-garland span:nth-child(7) { animation-delay: 0.6s; }
+.flower-garland span:nth-child(8) { animation-delay: 0.7s; }
+.flower-garland span:nth-child(9) { animation-delay: 0.8s; }
+.flower-garland span:nth-child(10) { animation-delay: 0.9s; }
+
+@keyframes garlandWave {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-15px) rotate(5deg); }
+    50% { transform: translateY(-8px) rotate(-5deg); }
+    75% { transform: translateY(-12px) rotate(3deg); }
+}
+
+/* =========================================
+   МУЗЫКАЛЬНЫЙ ПЛЕЕР
+   ========================================= */
+
+.music-player-enhanced {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    background: rgba(255, 245, 240, 0.5);
+    backdrop-filter: blur(15px);
+    padding: 25px 40px;
+    border-radius: 80px;
+    border: 1px solid rgba(212, 165, 154, 0.4);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.music-button-enhanced {
+    background: linear-gradient(45deg, #d4a59a, #c48a7a);
+    border: none;
+    padding: 18px 45px;
+    border-radius: 60px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+    color: white;
+    font-size: 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    letter-spacing: 1px;
+    box-shadow: 0 15px 30px rgba(180, 130, 110, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    width: fit-content;
+}
+
+.music-button-enhanced:hover {
+    transform: scale(1.05) translateY(-3px);
+    box-shadow: 0 20px 40px rgba(180, 130, 110, 0.5);
+}
+
+.music-button-enhanced.playing {
+    background: linear-gradient(45deg, #c48a7a, #b07464);
+}
+
+.music-visualizer {
+    display: flex;
+    gap: 8px;
+    height: 40px;
+    align-items: center;
+}
+
+.bar {
+    width: 8px;
+    height: 8px;
+    background: linear-gradient(to top, #d4a59a, #ffb6c1);
+    border-radius: 4px;
+    transition: height 0.2s;
+}
+
+.music-button-enhanced.playing ~ .music-visualizer .bar {
+    animation: visualizer 0.5s infinite alternate;
+}
+
+.bar-1 { animation-delay: 0s; }
+.bar-2 { animation-delay: 0.1s; }
+.bar-3 { animation-delay: 0.2s; }
+.bar-4 { animation-delay: 0.3s; }
+.bar-5 { animation-delay: 0.4s; }
+.bar-6 { animation-delay: 0.5s; }
+.bar-7 { animation-delay: 0.6s; }
+.bar-8 { animation-delay: 0.7s; }
+
+@keyframes visualizer {
+    0% { height: 8px; }
+    100% { height: 35px; }
+}
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+.volume-icon {
+    font-size: 22px;
+    color: #8b6f60;
+}
+
+.volume-slider {
+    width: 150px;
+    height: 5px;
+    -webkit-appearance: none;
+    background: linear-gradient(90deg, #d4a59a, #ffb6c1);
+    border-radius: 5px;
+    outline: none;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    background: white;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    border: 2px solid #d4a59a;
+}
+
+/* =========================================
+   СЧЁТЧИК ДО 8 МАРТА
+   ========================================= */
+
+.flower-counter {
+    margin-top: 30px;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.counter-text {
+    font-size: 16px;
+    color: #8b6f60;
+    margin-bottom: 5px;
+}
+
+.countdown {
+    font-size: 28px;
+    font-weight: 600;
+    color: #b07d6f;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(5px);
+    padding: 10px 25px;
+    border-radius: 50px;
+    display: inline-block;
+    border: 1px solid rgba(212, 165, 154, 0.3);
+}
+
+/* =========================================
+   ДЕКОРАТИВНЫЕ ЦВЕТЫ
+   ========================================= */
+
+.flower {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(40px);
+}
+
+.flower-1 {
+    bottom: 5%;
+    left: 2%;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(255, 200, 220, 0.3), rgba(255, 150, 180, 0.1));
+    animation: flowerFloat 25s infinite;
+}
+
+.flower-2 {
+    top: 10%;
+    right: 2%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255, 220, 200, 0.3), rgba(255, 180, 160, 0.1));
+    animation: flowerFloat 30s infinite reverse;
+}
+
+.flower-3 {
+    top: 40%;
+    left: 5%;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(255, 190, 210, 0.25), rgba(255, 140, 170, 0.1));
+    animation: flowerFloat 22s infinite;
+}
+
+.flower-4 {
+    bottom: 20%;
+    right: 10%;
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, rgba(255, 210, 190, 0.25), rgba(255, 160, 140, 0.1));
+    animation: flowerFloat 28s infinite reverse;
+}
+
+.flower-5 {
+    top: 60%;
+    right: 20%;
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(circle, rgba(255, 180, 200, 0.25), rgba(255, 130, 160, 0.1));
+    animation: flowerFloat 20s infinite;
+}
+
+@keyframes flowerFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(25px, -35px) scale(1.1); }
+    50% { transform: translate(-25px, -15px) scale(1.05); }
+    75% { transform: translate(15px, 25px) scale(0.95); }
+}
+
+/* =========================================
+   АНИМАЦИЯ ПОЯВЛЕНИЯ
+   ========================================= */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.main-title, .subtitle, .epigraph, .greeting-card, 
+.btn, .flower-garland {
+    animation: fadeInUp 1s ease forwards;
+}
+
+.btn:nth-child(2) { animation-delay: 0.2s; }
+
+/* =========================================
+   АДАПТАЦИЯ
+   ========================================= */
+
+@media (max-width: 768px) {
+    .nav-list { gap: 15px; padding: 10px 15px; }
+    .nav-link { font-size: 13px; padding: 5px 10px; }
+    
+    .epigraph { padding: 30px 20px; }
+    .epigraph-text { font-size: 22px; }
+    
+    .greeting-card-inner { padding: 30px 25px; }
+    .greeting-text { font-size: 18px; }
+    
+    .btn { padding: 12px 30px; font-size: 16px; }
+    
+    .music-player-enhanced { padding: 20px; }
+    .music-button-enhanced { font-size: 16px; padding: 12px 25px; }
+    
+    .countdown { font-size: 22px; }
+}
+
+@media (max-width: 480px) {
+    .branches { gap: 10px; }
+    .branch { width: 50px; }
+    .title-large { font-size: 70px; }
+    .buttons-container { gap: 20px; }
+}
